@@ -50,7 +50,7 @@ window.HISTORIA = {
         errou: "Senhora Roberta?! Nem sua avó te chama assim. Tenta de novo."
       },
       fotos: [
-        { foto: "fotos/03-antes-do-namoro.jpg", texto: "A Robertinha antes de mim: tão tristinha, tão sem rumo… sentada no chão, de chapéu, com cara de capa de álbum. Faltava alguma coisa. Faltava eu." }
+        { foto: "fotos/03-antes-do-namoro.jpg", texto: "A Robertinha antes de mim: tão tristinha, tão sem rumo… a vida dela era basicamente esperar eu aparecer. Ainda bem que eu apareci." }
       ]
     },
 
