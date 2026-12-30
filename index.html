@@ -76,6 +76,18 @@ body{display:flex;align-items:center;justify-content:center}
 .legenda .tag{display:inline-block;font-size:13px;font-weight:900;color:#2a0d1f;background:var(--ouro);padding:4px 12px;border-radius:999px;margin-bottom:10px;--d:.15s}
 .legenda p{font-size:clamp(21px,5.8vw,26px);line-height:1.3;font-weight:800;text-shadow:0 2px 14px #000b}
 
+/* galeria: várias fotos e vídeos passando na mesma tela */
+.gal .slide{position:absolute;inset:0;opacity:0;transition:opacity .6s ease}
+.gal .slide.on{opacity:1}
+.gal .slide img,.gal .slide video{width:100%;height:100%;object-fit:cover;display:block}
+.gal .slide.on img{animation:kbg 4.5s linear both}
+@keyframes kbg{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+.gal .slide .falta{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;font-size:14px;background:linear-gradient(160deg,#ff7aa2,#4a1533)}
+.minis{position:absolute;z-index:3;top:calc(62px + env(safe-area-inset-top,0px));left:16px;right:16px;display:flex;gap:4px}
+.minis b{flex:1;height:3px;border-radius:3px;background:#ffffff55;overflow:hidden}
+.minis i{display:block;height:100%;width:0;background:#fff}
+.gal .toque{display:block;font-size:12px;font-weight:700;opacity:.75;margin-top:8px}
+
 /* pergunta (jogo) */
 .perg{display:flex;flex-direction:column;justify-content:center;padding:80px 24px calc(70px + env(safe-area-inset-bottom,0px));gap:12px}
 .perg .tag{font-size:14px;font-weight:900;color:#2a0d1f;opacity:.75}
@@ -164,7 +176,7 @@ const telas = [{tipo:'abertura'}];
 H.capitulos.forEach((c, ci) => {
   telas.push({tipo:'capitulo', c, ci});
   if (c.pergunta) telas.push({tipo:'pergunta', c, ci});
-  (c.fotos || []).forEach((f, j) => telas.push({tipo: c.destaque && j===0 ? 'polaroid' : 'foto', c, ci, f, j}));
+  (c.fotos || []).forEach((f, j) => telas.push({tipo: f.galeria ? 'galeria' : c.destaque && j===0 ? 'polaroid' : 'foto', c, ci, f, j}));
 });
 telas.push({tipo:'final'});
 
@@ -203,6 +215,14 @@ function html(t, i){
       <div class="polaroid"><div class="img"></div><div class="data">${esc(t.c.subtitulo)}</div></div>
       <div class="estoura">${parts}</div>
       <div class="legenda"><span class="tag a">${esc(t.c.titulo)}</span><p>${palavras(t.f.texto, 1.6)}</p></div></section>`; }
+
+  if (t.tipo === 'galeria') return `<section class="cena gal" style="--bg:${f[2]}">
+      ${t.f.galeria.map(src => `<div class="slide">${/\.(mp4|webm|mov)$/i.test(src)
+        ? `<video src="${esc(src)}" muted playsinline preload="metadata"${/\.mp4$/i.test(src) ? ` poster="${esc(src.replace(/\.mp4$/i, '-capa.jpg'))}"` : ''}></video>`
+        : `<img src="${esc(src)}" alt="" loading="lazy">`}</div>`).join('')}
+      <div class="minis">${t.f.galeria.map(() => '<b><i></i></b>').join('')}</div>
+      <div class="sombra"></div>
+      <div class="legenda"><span class="tag a">${esc(t.c.titulo)} · ${esc(t.c.subtitulo)}</span><p>${palavras(t.f.texto)}</p><span class="toque">Toque para ver a próxima</span></div></section>`;
 
   if (t.tipo === 'foto') return `<section class="cena" style="--bg:${f[2]}" data-foto="${esc(t.f.foto)}">
       <div class="foto k${(t.ci + t.j) % 4}"></div><div class="sombra"></div>
@@ -284,6 +304,44 @@ function finalAtivo(s){
   confete(s.querySelector('#confete'));
 }
 
+/* galerias: passam sozinhas enquanto estão à vista; toque na direita avança, na esquerda volta */
+function galeria(s){
+  const slides = [...s.querySelectorAll('.slide')], minis = [...s.querySelectorAll('.minis i')];
+  let k = 0, t0 = 0, raf = 0, ativo = false;
+  slides.forEach(x => {
+    const img = x.querySelector('img'), v = x.querySelector('video');
+    if (img) img.onerror = () => { x.innerHTML = `<div class="falta">Coloque a foto aqui:<br>${esc(img.getAttribute('src'))}</div>`; };
+    if (v) { v.addEventListener('ended', () => { if (ativo && slides[k] === x) mostra(k + 1); });
+      v.onerror = () => { x.innerHTML = `<div class="falta">Coloque o vídeo aqui:<br>${esc(v.getAttribute('src'))}</div>`; }; }
+  });
+  function mostra(n){
+    k = (n + slides.length) % slides.length; t0 = performance.now();
+    slides.forEach((x, j) => { x.classList.toggle('on', j === k); const v = x.querySelector('video');
+      if (v) { if (j === k && ativo) { try { v.currentTime = 0; } catch(e) {} v.play().catch(() => {}); } else v.pause(); } });
+    minis.forEach((m, j) => m.style.width = j < k ? '100%' : '0%');
+  }
+  function tick(t){
+    const v = slides[k].querySelector('video');
+    let p;
+    if (v && v.duration && !v.paused) p = v.currentTime / v.duration;
+    else p = (t - t0) / (v ? 16000 : 3500);   // vídeo que não tocou passa depois de 16 s
+    minis[k].style.width = Math.min(100, p * 100) + '%';
+    if (p >= 1 && !(v && !v.paused)) mostra(k + 1);
+    raf = requestAnimationFrame(tick);
+  }
+  s.addEventListener('click', e => {
+    if (e.target.closest('button')) return;
+    const r = s.getBoundingClientRect();
+    mostra(k + ((e.clientX - r.left) < r.width * .3 ? -1 : 1));
+  });
+  return {
+    start(){ if (ativo) return; ativo = true; mostra(0); raf = requestAnimationFrame(tick); },
+    stop(){ ativo = false; cancelAnimationFrame(raf); slides.forEach(x => x.querySelector('video')?.pause()); }
+  };
+}
+const galerias = new Map();
+secoes.forEach((s, i) => { if (telas[i].tipo === 'galeria') galerias.set(s, galeria(s)); });
+
 /* qual tela está à vista: liga as animações dela e atualiza o progresso */
 let atual = 0;
 const io = new IntersectionObserver(es => es.forEach(e => {
@@ -294,7 +352,8 @@ const io = new IntersectionObserver(es => es.forEach(e => {
     app.classList.toggle('inicio', i === 0);
     app.classList.toggle('claro', telas[i].tipo === 'final');
     if (telas[i].tipo === 'final') finalAtivo(s); else cancelAnimationFrame(cRaf);
-  } else s.classList.remove('ativa');
+    galerias.get(s)?.start();
+  } else { s.classList.remove('ativa'); galerias.get(s)?.stop(); }
 }), {root: feed, threshold: .6});
 secoes.forEach(s => io.observe(s));
 
