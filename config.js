@@ -67,7 +67,7 @@ window.HISTORIA = {
         errou: "Errou! Essa data não tem nada de especial… só a certa."
       },
       fotos: [
-        { foto: "fotos/04-primeiro-beijo.jpg", texto: "O dia em que eu fui na sua casa e te dei o primeiro beijo. Essa foto mora no meu celular até hoje." }
+        { foto: "fotos/04-primeiro-beijo.jpg", texto: "Eu fui na sua casa buscar um livro e, sem assunto, a gente falou de Enem. Logo depois dessa foto veio o nosso primeiro beijo." }
       ]
     },
 
