@@ -13,7 +13,7 @@
 *{box-sizing:border-box;min-width:0;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#12060d;color:var(--creme);font:16px/1.5 Nunito,system-ui,sans-serif;overflow:hidden;color-scheme:dark}
 body{display:flex;align-items:center;justify-content:center}
-#app{position:relative;width:100%;height:100%;max-width:480px;overflow:hidden;background:var(--vinho)}
+#app{position:relative;width:100%;height:100%;height:100dvh;max-width:480px;overflow:hidden;background:var(--vinho)}
 @media(min-width:520px){#app{border-radius:28px;box-shadow:0 30px 80px #0009;height:min(92vh,920px)}}
 
 /* feed com rolagem vertical, uma tela por vez (igual reels) */
@@ -27,7 +27,7 @@ body{display:flex;align-items:center;justify-content:center}
 #prog i{display:block;height:100%;width:0;background:#fff;border-radius:4px;transition:width .5s ease,background .5s}
 #som{pointer-events:auto;width:44px;height:44px;border:0;border-radius:50%;background:#0004;color:#fff;display:grid;place-items:center;cursor:pointer}
 #som svg{width:20px;height:20px;fill:currentColor}
-#app.claro #prog{background:#c9a24a33}#app.claro #prog i{background:var(--ouro2)}
+#app.claro #prog{opacity:0}
 #app.claro #som{background:#00000010;color:#8a6a1e}
 #app.inicio #topo{opacity:0}
 
@@ -133,20 +133,20 @@ body{display:flex;align-items:center;justify-content:center}
 .btn:focus-visible,.op:focus-visible,#som:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
 
 /* final: branco de ano novo com brilhos dourados */
-.final{background:#fff;color:#3a2a12;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:calc(70px + env(safe-area-inset-top,0px)) 24px calc(40px + env(safe-area-inset-bottom,0px))}
+.final{background:#fff;color:#3a2a12;display:flex;flex-direction:column;align-items:center;justify-content:center;justify-content:safe center;text-align:center;gap:10px;padding:calc(58px + env(safe-area-inset-top,0px)) 22px calc(28px + env(safe-area-inset-bottom,0px));overflow-y:auto}
 .final .brilhos{position:absolute;inset:0;pointer-events:none}
 .final .brilhos i{position:absolute;width:var(--s);height:var(--s);opacity:0}
 .ativa .brilhos i{animation:pisca var(--t) var(--w) ease-in-out infinite}
 .final .brilhos svg{width:100%;height:100%;fill:var(--ouro2)}
 @keyframes pisca{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
 .final canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.final .ano{position:relative;font:900 clamp(84px,28vw,140px)/.9 Nunito,sans-serif;letter-spacing:-.04em;background:linear-gradient(180deg,#f6d27a,#c8962a 60%,#a8741a);-webkit-background-clip:text;background-clip:text;color:transparent;--d:.1s}
-.final h2{position:relative;font-family:"Dancing Script",cursive;font-size:clamp(36px,10vw,50px);line-height:1.05;color:#b8862a;--d:.35s}
-.final .placar{position:relative;font-size:15px;font-weight:800;color:#7a5a1a;background:#fff6dc;border:1px solid #f0d58a;padding:8px 16px;border-radius:999px;--d:.55s}
-.carta{position:relative;background:#fffaf0;border:1px solid #f0e0b8;border-radius:16px;padding:20px 22px 16px;text-align:left;max-width:380px;box-shadow:0 14px 40px #c8962a2a;--d:.75s}
-.carta p{font-size:17px;line-height:1.5;margin-bottom:10px;color:#4a3a1a}
-.carta .ass{font-family:"Dancing Script",cursive;font-size:30px;text-align:right;color:#b8862a;margin:4px 0 0}
-.final .btn{background:linear-gradient(135deg,#f6d27a,#d9a237);color:#3a2a12;box-shadow:0 10px 30px #d9a23755;--d:1s;position:relative}
+.final .ano{position:relative;font:900 clamp(60px,19vw,96px)/.9 Nunito,sans-serif;letter-spacing:-.04em;background:linear-gradient(180deg,#f6d27a,#c8962a 60%,#a8741a);-webkit-background-clip:text;background-clip:text;color:transparent;--d:.1s}
+.final h2{position:relative;font-family:"Dancing Script",cursive;font-size:clamp(28px,8vw,40px);line-height:1.05;color:#b8862a;--d:.35s}
+.final .placar{position:relative;font-size:13px;font-weight:800;color:#7a5a1a;background:#fff6dc;border:1px solid #f0d58a;padding:6px 14px;border-radius:999px;--d:.55s}
+.carta{position:relative;background:#fffaf0;border:1px solid #f0e0b8;border-radius:16px;padding:14px 18px 10px;text-align:left;max-width:380px;box-shadow:0 14px 40px #c8962a2a;--d:.75s}
+.carta p{font-size:15px;line-height:1.45;margin-bottom:8px;color:#4a3a1a}
+.carta .ass{font-family:"Dancing Script",cursive;font-size:24px;text-align:right;color:#b8862a;margin:4px 0 0}
+.final .btn{min-height:48px;font-size:17px;flex:none;background:linear-gradient(135deg,#f6d27a,#d9a237);color:#3a2a12;box-shadow:0 10px 30px #d9a23755;--d:1s;position:relative}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 </style>
 </head>
