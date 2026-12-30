@@ -89,7 +89,8 @@ window.HISTORIA = {
         { galeria: ["fotos/namoro-01.jpg", "fotos/namoro-03.jpg", "fotos/namoro-05.jpg", "fotos/namoro-video-1.mp4"],
           texto: "Bolo, adesivo de estrelinha e muito beijo na bochecha. A gente foi virando casa um do outro." },
         { galeria: ["fotos/namoro-02.jpg", "fotos/namoro-04.jpg", "fotos/namoro-video-2.mp4", "fotos/namoro-06.jpg"],
-          texto: "Até treino virou programa de casal. Com você, qualquer lugar fica bom." }
+          texto: "Até treino virou programa de casal. Com você, qualquer lugar fica bom." },
+        { foto: "fotos/namoro-casinha.jpg", texto: "E a gente foi montando a nossa casinha aos poucos. O primeiro móvel? Um ar-condicionado, claro. Manaus, né." }
       ]
     },
 
