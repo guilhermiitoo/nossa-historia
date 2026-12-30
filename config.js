@@ -143,7 +143,7 @@ window.HISTORIA = {
       },
       fotos: [
         { foto: "fotos/11-gravidez.jpg", texto: "E agora tem um coraçãozinho a mais batendo aqui em casa." },
-        { foto: "fotos/12-gravidez.jpg", texto: "Ana Catarina, a nossa próxima foto vai ter três." }
+        { foto: "fotos/12-gravidez.jpg", texto: "E no dia de descobrir o sexo: é menina! Ana Catarina, a nossa próxima foto vai ter três." }
       ]
     }
 
