@@ -83,7 +83,7 @@ window.HISTORIA = {
         errou: "Esse eu nem conheço. O que eu peguei e nunca li foi outro…"
       },
       fotos: [
-        { foto: "fotos/05-namoro.jpg", texto: "Em 2021 começou o nosso namoro, e a minha vida ficou mais bonita." },
+        { foto: "fotos/05-namoro.jpg", texto: "Um mês de namoro, no dia em que você foi na casa do meu pai. A gente não cabia de tão feliz." },
         { foto: "fotos/06-namoro.jpg", texto: "Rolês, risadas, brigas bobas e muito amor. A gente foi virando casa um do outro." }
       ]
     },
