@@ -120,8 +120,8 @@ window.HISTORIA = {
         errou: "Quase! Mas não é só um, né…"
       },
       fotos: [
-        { foto: "fotos/09-casamento.jpg", texto: "E a Robertinha virou minha esposa." },
-        { foto: "fotos/10-casamento.jpg", texto: "Minha vida, meu mozinho, minha bae. Meu lugar favorito no mundo." }
+        { galeria: ["fotos/casamento-01.jpg", "fotos/casamento-02.jpg", "fotos/casamento-03.jpg", "fotos/casamento-04.jpg", "fotos/casamento-05.jpg"],
+          texto: "E a Robertinha virou minha esposa. Minha vida, meu mozinho, minha bae. Meu lugar favorito no mundo." }
       ]
     },
 
