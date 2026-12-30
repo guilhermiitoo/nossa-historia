@@ -120,8 +120,11 @@ window.HISTORIA = {
         errou: "Quase! Mas não é só um, né…"
       },
       fotos: [
-        { galeria: ["fotos/casamento-01.jpg", "fotos/casamento-02.jpg", "fotos/casamento-03.jpg", "fotos/casamento-04.jpg", "fotos/casamento-05.jpg"],
-          texto: "E a Robertinha virou minha esposa. Minha vida, meu mozinho, minha bae. Meu lugar favorito no mundo." }
+        { galeria: ["fotos/casamento-01.jpg", "fotos/casamento-06.jpg", "fotos/casamento-02.jpg", "fotos/casamento-03.jpg", "fotos/casamento-04.jpg", "fotos/casamento-05.jpg"],
+          texto: "E a Robertinha virou minha esposa. Minha vida, meu mozinho, minha bae. Meu lugar favorito no mundo." },
+        { galeria: ["fotos/luademel-01.jpg", "fotos/luademel-02.jpg", "fotos/luademel-03.jpg", "fotos/luademel-04.jpg",
+                    "fotos/luademel-05.jpg", "fotos/luademel-06.jpg", "fotos/luademel-07.jpg"],
+          texto: "Lua de mel: café da manhã sem pressa, passeio de vestido florido, selfie no espelho e o terço sempre junto. Só nós dois." }
       ]
     },
 
