@@ -81,6 +81,8 @@ body{display:flex;align-items:center;justify-content:center}
 .gal .slide.on{opacity:1}
 .gal .slide img,.gal .slide video{width:100%;height:100%;object-fit:cover;display:block}
 .gal .slide.on img{animation:kbg 4.5s linear both}
+.gal .slide.deitada img{position:relative;object-fit:contain}
+.gal .slide .fundo{inset:-10%}
 @keyframes kbg{from{transform:scale(1.02)}to{transform:scale(1.12)}}
 .gal .slide .falta{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;font-size:14px;background:linear-gradient(160deg,#ff7aa2,#4a1533)}
 .minis{position:absolute;z-index:3;top:calc(62px + env(safe-area-inset-top,0px));left:16px;right:16px;display:flex;gap:4px}
@@ -310,7 +312,12 @@ function galeria(s){
   let k = 0, t0 = 0, raf = 0, ativo = false;
   slides.forEach(x => {
     const img = x.querySelector('img'), v = x.querySelector('video');
-    if (img) img.onerror = () => { x.innerHTML = `<div class="falta">Coloque a foto aqui:<br>${esc(img.getAttribute('src'))}</div>`; };
+    if (img) {
+      img.onerror = () => { x.innerHTML = `<div class="falta">Coloque a foto aqui:<br>${esc(img.getAttribute('src'))}</div>`; };
+      const deita = () => { if (img.naturalWidth > img.naturalHeight && !x.classList.contains('deitada')) {
+        x.classList.add('deitada'); x.insertAdjacentHTML('afterbegin', `<div class="fundo" style="background-image:${fotoUrl(img.getAttribute('src'))}"></div>`); } };
+      if (img.complete && img.naturalWidth) deita(); else img.addEventListener('load', deita);
+    }
     if (v) { v.addEventListener('ended', () => { if (ativo && slides[k] === x) mostra(k + 1); });
       v.onerror = () => { x.innerHTML = `<div class="falta">Coloque o vídeo aqui:<br>${esc(v.getAttribute('src'))}</div>`; }; }
   });

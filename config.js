@@ -90,7 +90,9 @@ window.HISTORIA = {
           texto: "Bolo, adesivo de estrelinha e muito beijo na bochecha. A gente foi virando casa um do outro." },
         { galeria: ["fotos/namoro-02.jpg", "fotos/namoro-04.jpg", "fotos/namoro-video-2.mp4", "fotos/namoro-06.jpg"],
           texto: "Até treino virou programa de casal. Com você, qualquer lugar fica bom." },
-        { foto: "fotos/namoro-casinha.jpg", texto: "E a gente foi montando a nossa casinha aos poucos. O primeiro móvel? Um ar-condicionado, claro. Manaus, né." }
+        { galeria: ["fotos/namoro-casinha.jpg", "fotos/casinha-08.jpg", "fotos/casinha-07.jpg", "fotos/casinha-03.jpg", "fotos/casinha-04.jpg",
+                    "fotos/casinha-06.jpg", "fotos/casinha-02.jpg", "fotos/casinha-01.jpg", "fotos/casinha-05.jpg"],
+          texto: "E a gente foi montando a nossa casinha aos poucos. Primeiro móvel? Um ar-condicionado, claro (Manaus, né). Depois veio panela, geladeira, muito parafuso e muito amor." }
       ]
     },
 
@@ -100,7 +102,8 @@ window.HISTORIA = {
       subtitulo: "Noivos",
       fotos: [
         { foto: "fotos/07-noivado.jpg", texto: "Um dia eu te pedi para ser para sempre." },
-        { foto: "fotos/08-noivado.jpg", texto: "E você disse sim. Até hoje eu não sei como eu dei tanta sorte." }
+        { foto: "fotos/08-noivado.jpg", texto: "E você disse sim. Até hoje eu não sei como eu dei tanta sorte." },
+        { foto: "fotos/noivado-curso.jpg", texto: "Depois veio o curso de noivos, e até certificado a gente ganhou. Prontos para o próximo capítulo." }
       ]
     },
 
