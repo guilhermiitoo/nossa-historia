@@ -83,11 +83,11 @@ window.HISTORIA = {
         errou: "Esse eu nem conheço. O que eu peguei e nunca li foi outro…"
       },
       fotos: [
-        { foto: "fotos/05-namoro.jpg", texto: "Um mês de namoro, no dia em que você foi na casa do meu pai. A gente não cabia de tão feliz." },
+        { foto: "fotos/05-namoro.jpg", texto: "Um mês de namoro, no dia que você foi na casa do meu pai. Aqui a gente nem ligava direito um pro outro kkkkkk" },
         // "galeria" = várias fotos e vídeos passando sozinhos na mesma tela.
         // Para colocar mais, é só adicionar o nome do arquivo na lista.
         { galeria: ["fotos/namoro-01.jpg", "fotos/namoro-03.jpg", "fotos/namoro-05.jpg", "fotos/namoro-video-1.mp4"],
-          texto: "Bolo, adesivo de estrelinha e muito beijo na bochecha. A gente foi virando casa um do outro." },
+          texto: "Bolo e muito beijo na bochecha. A gente foi virando casa um do outro." },
         { galeria: ["fotos/namoro-02.jpg", "fotos/namoro-04.jpg", "fotos/namoro-video-2.mp4", "fotos/namoro-06.jpg"],
           texto: "Até treino virou programa de casal. Com você, qualquer lugar fica bom." },
         { galeria: ["fotos/namoro-casinha.jpg", "fotos/casinha-08.jpg", "fotos/casinha-07.jpg", "fotos/casinha-03.jpg", "fotos/casinha-04.jpg",
@@ -104,7 +104,7 @@ window.HISTORIA = {
         { foto: "fotos/07-noivado.jpg", texto: "Um dia eu te pedi para ser para sempre." },
         { foto: "fotos/08-noivado.jpg", texto: "E você disse sim. Até hoje eu não sei como eu dei tanta sorte." },
         { foto: "fotos/noivado-curso.jpg", texto: "Depois veio o curso de noivos, e até certificado a gente ganhou. Prontos para o próximo capítulo." },
-        { foto: "fotos/noivado-carro.jpg", texto: "Já morando juntos, veio o nosso carro. Com laço vermelho e tudo, igual presente de filme." }
+        { foto: "fotos/noivado-carro.jpg", texto: "Já morando juntos, veio o nosso carro. Teve direito até a laço." }
       ]
     },
 
