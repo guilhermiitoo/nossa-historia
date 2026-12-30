@@ -22,7 +22,7 @@ window.HISTORIA = {
   // Primeira tela, antes de ela tocar em "Começar".
   abertura: {
     titulo: "Robertinha,",
-    texto: "essa é a nossa história. Aumenta o som, toca no botão e vai passando para o lado, igual story.",
+    texto: "essa é a nossa história. Aumenta o som, toca no botão e vai deslizando para cima.",
     botao: "Começar"
   },
 
