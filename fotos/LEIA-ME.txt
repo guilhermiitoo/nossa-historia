@@ -1,0 +1,1 @@
+Coloque aqui as fotos com os nomes que estão no config.js (ex.: 04-primeiro-beijo.jpg).

@@ -1,0 +1,150 @@
+// =====================================================================
+//  NOSSA HISTÓRIA · arquivo de configuração
+//  É SÓ AQUI que você mexe. Troque textos, fotos, perguntas e a música.
+//
+//  Regrinhas para não quebrar nada:
+//   1. Todo texto fica entre aspas: "assim".
+//   2. Cada item da lista termina com vírgula.
+//   3. As fotos ficam na pasta "fotos", com o nome igual ao que está aqui.
+//   4. Para tirar uma foto, apague a linha dela inteira, de { até },
+//   5. Para colocar mais uma foto, copie uma linha { foto: ... } e troque.
+// =====================================================================
+
+window.HISTORIA = {
+
+  // Música de fundo (arquivo .mp3 dentro da pasta "musica").
+  // Se não quiser música, deixe assim: musica: "",
+  musica: "musica/nossa-musica.mp3",
+
+  // Quanto tempo cada foto fica na tela, em segundos.
+  segundosPorFoto: 7,
+
+  // Primeira tela, antes de ela tocar em "Começar".
+  abertura: {
+    titulo: "Robertinha,",
+    texto: "essa é a nossa história. Aumenta o som, toca no botão e vai passando para o lado, igual story.",
+    botao: "Começar"
+  },
+
+  capitulos: [
+
+    // ---------------------------------------------------------------
+    {
+      titulo: "Antes de nós",
+      subtitulo: "Bem pequenininhos",
+      fotos: [
+        { foto: "fotos/01-bebe.jpg",  texto: "Lá atrás, desse tamanhinho, a gente nem imaginava o que a vida estava preparando." },
+        { foto: "fotos/02-bebe.jpg",  texto: "Cada um crescendo no seu canto, sem saber que um dia ia ser nós dois." }
+      ]
+    },
+
+    // ---------------------------------------------------------------
+    {
+      titulo: "A Robertinha",
+      subtitulo: "Antes do namoro",
+      pergunta: {
+        texto: "Antes de a gente namorar, eu te chamava de…",
+        opcoes: ["Robertinha", "Senhora Roberta", "Ei, você aí"],
+        certa: 1,            // número da opção certa, contando a partir de 1
+        acertou: "Robertinha! Do jeitinho que eu falava.",
+        errou: "Senhora Roberta?! Nem sua avó te chama assim. Tenta de novo."
+      },
+      fotos: [
+        { foto: "fotos/03-antes-do-namoro.jpg", texto: "Eu te chamava de Robertinha e já estava meio bobo por você. Só eu sabia." }
+      ]
+    },
+
+    // ---------------------------------------------------------------
+    {
+      titulo: "O primeiro beijo",
+      subtitulo: "Na sua casa",
+      destaque: true,         // efeito especial de coraçõezinhos
+      fotos: [
+        { foto: "fotos/04-primeiro-beijo.jpg", texto: "O dia em que eu fui na sua casa e te dei o primeiro beijo. Essa foto mora no meu celular até hoje." }
+      ]
+    },
+
+    // ---------------------------------------------------------------
+    {
+      titulo: "Nós dois",
+      subtitulo: "2021",
+      pergunta: {
+        texto: "Em que ano a gente começou a namorar?",
+        opcoes: ["2019", "2021", "2023"],
+        certa: 2,
+        acertou: "2021, o melhor ano da minha vida. Até agora.",
+        errou: "Eita! Vou fingir que não vi isso. Tenta de novo, mozinho."
+      },
+      fotos: [
+        { foto: "fotos/05-namoro.jpg", texto: "Em 2021 começou o nosso namoro, e a minha vida ficou mais bonita." },
+        { foto: "fotos/06-namoro.jpg", texto: "Rolês, risadas, brigas bobas e muito amor. A gente foi virando casa um do outro." }
+      ]
+    },
+
+    // ---------------------------------------------------------------
+    {
+      titulo: "O pedido",
+      subtitulo: "Noivos",
+      fotos: [
+        { foto: "fotos/07-noivado.jpg", texto: "Um dia eu te pedi para ser para sempre." },
+        { foto: "fotos/08-noivado.jpg", texto: "E você disse sim. Até hoje eu não sei como eu dei tanta sorte." }
+      ]
+    },
+
+    // ---------------------------------------------------------------
+    {
+      titulo: "Para sempre",
+      subtitulo: "Casados",
+      pergunta: {
+        texto: "E hoje, como é que eu te chamo?",
+        opcoes: ["Vida", "Mozinho", "Bae", "Todas as anteriores"],
+        certa: 4,
+        acertou: "Todas, e ainda vão aparecer outros.",
+        errou: "Quase! Mas não é só um, né…"
+      },
+      fotos: [
+        { foto: "fotos/09-casamento.jpg", texto: "E a Robertinha virou minha esposa." },
+        { foto: "fotos/10-casamento.jpg", texto: "Minha vida, meu mozinho, minha bae. Meu lugar favorito no mundo." }
+      ]
+    },
+
+    // ---------------------------------------------------------------
+    {
+      titulo: "Ana Catarina",
+      subtitulo: "Está chegando",
+      batimento: true,        // coraçãozinho batendo na tela
+      pergunta: {
+        texto: "Quem está chegando para bagunçar a nossa casa?",
+        opcoes: ["Ana Catarina", "Ana Catarina", "Ana Catarina"],
+        certa: 1,
+        todasCertas: true,    // aqui não tem como errar
+        acertou: "Não tinha como errar essa.",
+        errou: ""
+      },
+      fotos: [
+        { foto: "fotos/11-gravidez.jpg", texto: "E agora tem um coraçãozinho a mais batendo aqui em casa." },
+        { foto: "fotos/12-gravidez.jpg", texto: "Ana Catarina, a nossa próxima foto vai ter três." }
+      ]
+    }
+
+  ],
+
+  // Tela final, depois da última foto.
+  final: {
+    titulo: "Feliz 2027, minha vida",
+    recado: [
+      "Obrigado pelas cartinhas, pelas fotos e por cada dia ao seu lado.",
+      "Esse ano que chega vai ser o mais especial de todos: o primeiro ano da nossa família de três.",
+      "Eu te amo, Robertinha. Ontem, hoje e em todos os capítulos que ainda vamos escrever."
+    ],
+    assinatura: "Seu Guilherme",
+    botaoDeNovo: "Ver de novo"
+  },
+
+  // Mensagens do placar das perguntas (aparecem no final).
+  placar: {
+    todas: "Acertou tudo de primeira. Sabe tudo da gente!",
+    quase: "Quase tudo! Vou fingir que não vi os erros.",
+    poucas: "Hmm… vou ter que te contar a nossa história de novo."
+  }
+};

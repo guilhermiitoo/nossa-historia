@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#2a0d1f">
+<title>Nossa história</title>
+<meta name="claude:search" content="Uma página no estilo stories do Instagram que conta a história de um casal em capítulos, com fotos em movimento, textos animados e perguntas de jogo. A pessoa toca para avançar, segura para pausar e responde perguntas entre os capítulos. Visual romântico em tons de vinho, rosa e dourado, com corações flutuando e fogos no final.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;800&display=swap">
+<style>
+:root{--vinho:#2a0d1f;--vinho2:#4a1533;--rosa:#ff7aa2;--rosa2:#ffb3c7;--ouro:#ffd27a;--creme:#fff4f0}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#12060d;color:var(--creme);font:16px/1.5 Nunito,system-ui,sans-serif;overflow:hidden;color-scheme:dark}
+body{display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#app{position:relative;width:100%;height:100%;max-width:480px;max-height:920px;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,var(--vinho2),var(--vinho) 60%,#1a0712);}
+@media(min-width:520px){#app{border-radius:28px;box-shadow:0 30px 80px #0009;height:min(92vh,920px)}}
+.script{font-family:"Dancing Script",cursive}
+
+/* corações flutuando no fundo */
+#bg{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#bg i{position:absolute;bottom:-40px;width:var(--s);height:var(--s);opacity:.0;animation:subir var(--d) linear var(--w) infinite}
+#bg i svg{width:100%;height:100%;fill:var(--rosa)}
+@keyframes subir{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.35}90%{opacity:.25}100%{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+
+/* barras de progresso */
+#barras{position:absolute;z-index:20;top:calc(10px + env(safe-area-inset-top,0px));left:10px;right:10px;display:flex;gap:4px;transition:opacity .4s}
+#barras b{flex:1;height:3px;border-radius:3px;background:#ffffff40;overflow:hidden}
+#barras b span{display:block;height:100%;width:0;background:#fff;border-radius:3px}
+#topo{position:absolute;z-index:20;top:calc(22px + env(safe-area-inset-top,0px));left:12px;right:12px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;text-shadow:0 1px 6px #0008;transition:opacity .4s}
+#topo .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--rosa),var(--ouro));display:grid;place-items:center;flex:none}
+#topo .av svg{width:18px;height:18px;fill:#fff}
+#topo .cap{flex:1;opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#topo .cap small{opacity:.7;font-weight:400;margin-left:6px}
+#som{width:44px;height:44px;border:0;border-radius:50%;background:#0004;color:#fff;display:grid;place-items:center;cursor:pointer}
+#som svg{width:20px;height:20px;fill:currentColor}
+#pausa{position:absolute;z-index:25;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .2s}
+#pausa.on{opacity:1}
+#pausa div{width:72px;height:72px;border-radius:50%;background:#0006;display:grid;place-items:center}
+#pausa svg{width:28px;height:28px;fill:#fff}
+.esconde #barras,.esconde #topo{opacity:0;pointer-events:none}
+
+/* palco */
+#palco{position:absolute;inset:0;z-index:5}
+.cena{position:absolute;inset:0;overflow:hidden;animation:entra .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes entra{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+.cena.sai{animation:sai .45s ease both}
+@keyframes sai{to{opacity:0;transform:scale(.97)}}
+
+/* foto com efeito Ken Burns */
+.foto{position:absolute;inset:-6%;background-size:cover;background-position:center}
+.foto.kb0{animation:kb0 var(--t) linear both}.foto.kb1{animation:kb1 var(--t) linear both}
+.foto.kb2{animation:kb2 var(--t) linear both}.foto.kb3{animation:kb3 var(--t) linear both}
+@keyframes kb0{from{transform:scale(1) translate(0,0)}to{transform:scale(1.14) translate(-2%,-2%)}}
+@keyframes kb1{from{transform:scale(1.14) translate(2%,0)}to{transform:scale(1) translate(-1%,1%)}}
+@keyframes kb2{from{transform:scale(1.05) translate(-2%,2%)}to{transform:scale(1.16) translate(2%,-1%)}}
+@keyframes kb3{from{transform:scale(1.16) translate(0,-2%)}to{transform:scale(1.04) translate(0,2%)}}
+.pausado .foto,.pausado .anim{animation-play-state:paused!important}
+.vazia{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;text-align:center;padding:40px;background:linear-gradient(160deg,var(--c1),var(--c2))}
+.vazia svg{width:56px;height:56px;fill:none;stroke:#fff;stroke-width:1.5;opacity:.8}
+.vazia p{font-size:14px;opacity:.85}
+.vazia code{font:600 14px/1.4 Nunito,sans-serif;background:#0003;padding:4px 10px;border-radius:8px}
+.sombra{position:absolute;inset:0;background:linear-gradient(180deg,#0007 0%,#0000 22%,#0000 48%,#000c 100%)}
+.legenda{position:absolute;left:0;right:0;bottom:0;padding:0 24px calc(40px + env(safe-area-inset-bottom,0px))}
+.legenda .tag{display:inline-block;font-size:13px;font-weight:800;color:var(--ouro);margin-bottom:6px;opacity:0;animation:sobe .6s .2s both}
+.legenda p{font-size:clamp(19px,5.4vw,24px);line-height:1.35;font-weight:600;text-shadow:0 2px 12px #000a}
+.w{display:inline-block;opacity:0;transform:translateY(12px);animation:palavra .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes palavra{to{opacity:1;transform:none}}
+@keyframes sobe{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* cartão de capítulo */
+.capitulo{display:grid;place-items:center;align-content:center;text-align:center;padding:40px 28px;gap:6px}
+.capitulo .num{font-size:14px;font-weight:800;color:var(--ouro);opacity:0;animation:sobe .6s .1s both}
+.capitulo h2{font-family:"Dancing Script",cursive;font-size:clamp(48px,14vw,68px);line-height:1.05;font-weight:700;color:#fff;opacity:0;animation:titulo .9s .25s cubic-bezier(.2,.8,.2,1) both}
+.capitulo .sub{font-size:18px;opacity:0;animation:sobe .6s .7s both;color:var(--rosa2)}
+.capitulo .linha{width:0;height:2px;background:linear-gradient(90deg,transparent,var(--ouro),transparent);margin:14px auto 0;animation:linha 1s .9s ease both}
+@keyframes titulo{from{opacity:0;transform:scale(.8);letter-spacing:.08em}to{opacity:1;transform:none;letter-spacing:0}}
+@keyframes linha{to{width:160px}}
+
+/* pergunta (jogo) */
+.pergunta{display:flex;flex-direction:column;justify-content:center;padding:90px 24px calc(40px + env(safe-area-inset-bottom,0px));gap:14px}
+.pergunta .tag{font-size:13px;font-weight:800;color:var(--ouro)}
+.pergunta h3{font-size:clamp(24px,6.6vw,30px);line-height:1.2;font-weight:800;margin-bottom:10px}
+.op{position:relative;z-index:30;width:100%;min-height:56px;border:2px solid #ffffff55;border-radius:18px;background:#ffffff14;color:#fff;font:700 18px Nunito,sans-serif;text-align:left;padding:12px 18px;cursor:pointer;opacity:0;animation:sobe .5s both;transition:background .2s,border-color .2s,transform .15s}
+.op:active{transform:scale(.98)}
+.op.ok{background:#3ccf8e33;border-color:#3ccf8e}
+.op.no{background:#ff5c7a33;border-color:#ff5c7a;animation:treme .45s both}
+.op:disabled{cursor:default}
+@keyframes treme{0%,100%{transform:none;opacity:1}20%,60%{transform:translateX(-8px);opacity:1}40%,80%{transform:translateX(8px);opacity:1}}
+.resp{min-height:56px;font-size:17px;font-weight:600;color:var(--rosa2);text-align:center}
+.resp.ok{color:#9ef0c6}
+
+/* destaque do primeiro beijo: moldura de polaroid */
+.polaroid{position:absolute;left:50%;top:44%;width:min(78%,340px);background:#fff;padding:12px 12px 52px;border-radius:6px;box-shadow:0 20px 50px #000a;transform:translate(-50%,-50%) rotate(-4deg);animation:polar 1.2s cubic-bezier(.2,.9,.25,1.2) both}
+.polaroid .img{aspect-ratio:4/5;background-size:cover;background-position:center;border-radius:2px;filter:sepia(.35) saturate(1.1);animation:revela 2.5s .6s ease both}
+.polaroid .img.vazia2{display:grid;place-items:center;background:linear-gradient(160deg,#ff9ab8,#7b2a55)}
+.polaroid .img.vazia2 span{font-size:13px;color:#fff;text-align:center;padding:16px}
+.polaroid .data{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-family:"Dancing Script",cursive;font-size:24px;color:#7b2a55}
+@keyframes polar{from{opacity:0;transform:translate(-50%,-30%) rotate(12deg) scale(.7)}to{opacity:1;transform:translate(-50%,-50%) rotate(-4deg)}}
+@keyframes revela{from{filter:sepia(1) brightness(1.8) blur(6px)}to{filter:sepia(.25) saturate(1.1)}}
+.estoura{position:absolute;left:50%;top:44%;width:0;height:0;z-index:4;pointer-events:none}
+.estoura i{position:absolute;width:var(--s);height:var(--s);animation:voa 1.6s var(--w) cubic-bezier(.1,.7,.3,1) both}
+.estoura i svg{width:100%;height:100%;fill:var(--c)}
+@keyframes voa{0%{transform:translate(-50%,-50%) scale(0);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1) rotate(var(--r));opacity:0}}
+
+/* batimento da Ana Catarina */
+.bate{position:absolute;right:22px;top:calc(76px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;background:#0005;padding:8px 14px 8px 10px;border-radius:999px}
+.bate svg{width:22px;height:22px;fill:var(--rosa);animation:tum 1s ease-in-out infinite}
+@keyframes tum{0%,40%,100%{transform:scale(1)}15%{transform:scale(1.35)}30%{transform:scale(1.1)}}
+
+/* abertura e final */
+.tela{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 30px calc(40px + env(safe-area-inset-bottom,0px));gap:14px;z-index:10}
+.tela h1{font-family:"Dancing Script",cursive;font-size:clamp(56px,17vw,80px);line-height:1;font-weight:700;color:#fff;animation:titulo 1.2s .2s cubic-bezier(.2,.8,.2,1) both}
+.tela .txt{font-size:18px;max-width:30ch;color:var(--rosa2);animation:sobe .8s .8s both}
+.coracao{width:110px;height:110px;animation:tum 1.4s ease-in-out infinite;filter:drop-shadow(0 10px 30px #ff7aa288)}
+.coracao svg{width:100%;height:100%;fill:url(#gr)}
+.btn{position:relative;z-index:30;min-height:56px;padding:0 34px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--rosa),#ff9a76);color:#fff;font:800 19px Nunito,sans-serif;cursor:pointer;box-shadow:0 10px 30px #ff7aa266;animation:sobe .8s 1.2s both}
+.btn:focus-visible,.op:focus-visible,#som:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
+.dica{font-size:13px;opacity:.7;animation:sobe .8s 1.5s both;max-width:30ch}
+.final{justify-content:flex-start;padding-top:calc(70px + env(safe-area-inset-top,0px));overflow-y:auto}
+.final h1{font-size:clamp(44px,13vw,64px)}
+.carta{background:var(--creme);color:#4a1533;border-radius:16px;padding:22px 22px 18px;text-align:left;max-width:380px;box-shadow:0 20px 50px #0008;transform:rotate(-1deg);animation:sobe .9s .9s both}
+.carta p{font-size:17px;line-height:1.5;margin-bottom:10px}
+.carta .ass{font-family:"Dancing Script",cursive;font-size:30px;text-align:right;color:#b23a6b;margin:4px 0 0}
+.placar{font-size:15px;font-weight:700;color:var(--ouro);animation:sobe .8s .5s both}
+#fogos{position:absolute;inset:0;z-index:1;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9ab8"/><stop offset="1" stop-color="#e0447a"/></linearGradient>
+  <symbol id="h" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.5 2.2 4.5 6 4.1c2.2-.2 3.8 1 6 3.3 2.2-2.3 3.8-3.5 6-3.3 3.8.4 5.6 4.4 4 7.6C19.5 16.4 12 21 12 21z"/></symbol>
+</defs></svg>
+
+<div id="app" class="esconde">
+  <div id="bg"></div>
+  <canvas id="fogos"></canvas>
+  <div id="barras"></div>
+  <div id="topo">
+    <div class="av"><svg><use href="#h"/></svg></div>
+    <div class="cap" id="capNome">Nossa história</div>
+    <button id="som" aria-label="Ligar ou desligar a música" hidden></button>
+  </div>
+  <div id="palco"></div>
+  <div id="pausa"><div><svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></div></div>
+</div>
+
+<script src="config.js"></script>
+<script>
+{
+const H = window.HISTORIA;
+const $ = s => document.querySelector(s);
+const app = $('#app'), palco = $('#palco'), barras = $('#barras');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const coracao = (cls='') => `<svg class="${cls}" viewBox="0 0 24 24"><use href="#h"/></svg>`;
+const cores = [['#ff9ab8','#7b2a55'],['#ffc38a','#a33d5c'],['#ff7aa2','#4a1533'],['#c48bff','#5b1f5f'],['#ffd27a','#b24a6a'],['#ff8fa3','#6d1f3f'],['#ffb3c7','#8a3b6b']];
+const DUR = (H.segundosPorFoto || 7) * 1000;
+
+/* corações de fundo */
+$('#bg').innerHTML = Array.from({length:14}, () => {
+  const s = 10 + Math.random()*22;
+  return `<i style="left:${Math.random()*100}%;--s:${s}px;--d:${9+Math.random()*10}s;--w:${-Math.random()*15}s">${coracao()}</i>`;
+}).join('');
+
+/* monta a lista de stories a partir da configuração */
+const stories = [];
+H.capitulos.forEach((c, i) => {
+  const base = {cap:c, ci:i};
+  stories.push({...base, tipo:'capitulo', dur:4200});
+  if (c.pergunta) stories.push({...base, tipo:'pergunta', dur:0});
+  (c.fotos || []).forEach((f, j) => stories.push({...base, tipo: c.destaque && j===0 ? 'polaroid' : 'foto', f, j, dur: c.destaque && j===0 ? DUR+2000 : DUR}));
+});
+stories.push({tipo:'final', dur:0});
+
+barras.innerHTML = stories.map(() => '<b><span></span></b>').join('');
+const spans = [...barras.querySelectorAll('span')];
+
+/* música */
+const audio = new Audio();
+let musicaOk = false, mudo = false;
+const btnSom = $('#som');
+const iconeSom = () => btnSom.innerHTML = mudo
+  ? '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm12.6 3 2.7-2.7-1.3-1.3-2.7 2.7-2.7-2.7-1.3 1.3 2.7 2.7-2.7 2.7 1.3 1.3 2.7-2.7 2.7 2.7 1.3-1.3z"/></svg>'
+  : '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm11.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM13 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+if (H.musica) {
+  audio.src = H.musica; audio.loop = true; audio.preload = 'auto';
+  audio.addEventListener('canplay', () => { musicaOk = true; btnSom.hidden = false; iconeSom(); }, {once:true});
+}
+function tocarMusica(){
+  if (!H.musica) return;
+  audio.volume = 0;
+  audio.play().then(() => {
+    let v = 0; const t = setInterval(() => { v = Math.min(.8, v + .05); audio.volume = v; if (v >= .8) clearInterval(t); }, 120);
+  }).catch(() => {});
+}
+btnSom.addEventListener('pointerdown', e => e.stopPropagation());
+btnSom.addEventListener('click', e => { e.stopPropagation(); mudo = !mudo; audio.muted = mudo; if (!mudo && audio.paused) tocarMusica(); iconeSom(); });
+
+/* pré-carrega fotos */
+const cache = {};
+function carregar(src){
+  if (!src) return Promise.resolve(false);
+  if (!cache[src]) cache[src] = new Promise(r => { const im = new Image(); im.onload = () => r(true); im.onerror = () => r(false); im.src = src; });
+  return cache[src];
+}
+stories.forEach(s => s.f && carregar(s.f.foto));
+
+/* estado do player */
+let atual = -1, inicio = 0, decorrido = 0, pausado = false, raf = 0, acertos = 0, perguntas = 0;
+
+function palavras(txt, atraso=.35){
+  return esc(txt).split(/\s+/).map((w,i) => `<span class="w anim" style="animation-delay:${atraso + i*.07}s">${w}</span>`).join(' ');
+}
+function vazia(src, c){
+  return `<div class="vazia" style="--c1:${c[0]};--c2:${c[1]}">
+    <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="4"/><path d="M8 6l1.5-2h5L16 6"/></svg>
+    <p>Coloque a foto aqui:</p><code>${esc(src)}</code></div>`;
+}
+
+async function cena(s){
+  const c = cores[(s.ci ?? 0) % cores.length];
+  const n = (s.ci ?? 0) + 1;
+  if (s.tipo === 'capitulo') return `<div class="cena capitulo">
+      <div class="num">Capítulo ${n}</div><h2>${esc(s.cap.titulo)}</h2>
+      <div class="sub">${esc(s.cap.subtitulo)}</div><div class="linha"></div></div>`;
+
+  if (s.tipo === 'pergunta') {
+    const p = s.cap.pergunta;
+    return `<div class="cena pergunta"><div class="tag">Pergunta valendo um beijo</div><h3>${esc(p.texto)}</h3>
+      ${p.opcoes.map((o,i) => `<button class="op" data-i="${i}" style="animation-delay:${.25+i*.12}s">${esc(o)}</button>`).join('')}
+      <div class="resp" aria-live="polite"></div></div>`;
+  }
+
+  if (s.tipo === 'polaroid') {
+    const ok = await carregar(s.f.foto);
+    const parts = Array.from({length:22}, (_,i) => {
+      const a = Math.random()*Math.PI*2, d = 90 + Math.random()*150;
+      return `<i style="--s:${12+Math.random()*18}px;--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px;--r:${Math.random()*80-40}deg;--w:${1.1+Math.random()*.6}s;--c:${['#ff7aa2','#ffd27a','#fff','#ff9ab8'][i%4]}">${coracao()}</i>`;
+    }).join('');
+    return `<div class="cena"><div class="polaroid">
+        ${ok ? `<div class="img" style="background-image:url('${encodeURI(s.f.foto)}')"></div>` : `<div class="img vazia2"><span>Coloque a foto aqui:<br>${esc(s.f.foto)}</span></div>`}
+        <div class="data">${esc(s.cap.subtitulo)}</div></div>
+      <div class="estoura">${parts}</div>
+      <div class="legenda"><span class="tag">${esc(s.cap.titulo)}</span><p>${palavras(s.f.texto, 1.6)}</p></div></div>`;
+  }
+
+  if (s.tipo === 'foto') {
+    const ok = await carregar(s.f.foto);
+    const kb = 'kb' + ((s.ci + s.j) % 4);
+    return `<div class="cena">
+      ${ok ? `<div class="foto ${kb}" style="--t:${s.dur+800}ms;background-image:url('${encodeURI(s.f.foto)}')"></div>` : vazia(s.f.foto, c)}
+      <div class="sombra"></div>
+      ${s.cap.batimento ? `<div class="bate">${coracao()} tum-tum</div>` : ''}
+      <div class="legenda"><span class="tag">${esc(s.cap.titulo)} · ${esc(s.cap.subtitulo)}</span><p>${palavras(s.f.texto)}</p></div></div>`;
+  }
+
+  if (s.tipo === 'final') {
+    const F = H.final, P = H.placar;
+    const msg = perguntas && acertos === perguntas ? P.todas : acertos >= perguntas - 1 ? P.quase : P.poucas;
+    return `<div class="cena tela final">
+      <div class="coracao">${coracao()}</div>
+      <h1>${esc(F.titulo)}</h1>
+      ${perguntas ? `<div class="placar">Você acertou ${acertos} de ${perguntas} de primeira. ${esc(msg)}</div>` : ''}
+      <div class="carta">${F.recado.map(p => `<p>${esc(p)}</p>`).join('')}<p class="ass">${esc(F.assinatura)}</p></div>
+      <button class="btn" id="deNovo">${esc(F.botaoDeNovo)}</button></div>`;
+  }
+}
+
+let trocando = false;
+async function ir(i){
+  if (trocando || i < 0 || i >= stories.length) return;
+  trocando = true;
+  cancelAnimationFrame(raf);
+  atual = i; decorrido = 0; inicio = performance.now();
+  const s = stories[i];
+  spans.forEach((sp, k) => sp.style.width = k < i ? '100%' : '0%');
+  $('#capNome').innerHTML = s.cap ? `${esc(s.cap.titulo)}<small>${esc(s.cap.subtitulo)}</small>` : 'Nossa história';
+  const html = await cena(s);
+  palco.querySelectorAll('.cena').forEach(el => { el.classList.add('sai'); setTimeout(() => el.remove(), 450); });
+  palco.insertAdjacentHTML('beforeend', html);
+  const el = palco.lastElementChild;
+  if (s.tipo === 'pergunta') ligarPergunta(el, s);
+  if (s.tipo === 'final') { app.classList.add('esconde'); fogos(); el.querySelector('#deNovo').addEventListener('click', e => { e.stopPropagation(); acertos = 0; perguntas = 0; stories.forEach(x => x.respondida = false); app.classList.remove('esconde'); pararFogos(); ir(0); }); }
+  else app.classList.remove('esconde');
+  stories.slice(i+1, i+3).forEach(x => x.f && carregar(x.f.foto));
+  trocando = false;
+  pausado = false; app.classList.remove('pausado');
+  inicio = performance.now();
+  if (s.dur) raf = requestAnimationFrame(tick);
+}
+
+function tick(t){
+  const s = stories[atual];
+  if (!pausado) {
+    decorrido = t - inicio;
+    const p = Math.min(1, decorrido / s.dur);
+    spans[atual].style.width = (p*100) + '%';
+    if (p >= 1) { ir(atual + 1); return; }
+  }
+  raf = requestAnimationFrame(tick);
+}
+
+function ligarPergunta(el, s){
+  const p = s.cap.pergunta, resp = el.querySelector('.resp');
+  let errouAntes = s.respondida;
+  el.querySelectorAll('.op').forEach(b => {
+    b.addEventListener('pointerdown', e => e.stopPropagation());
+    b.addEventListener('click', e => {
+      e.stopPropagation();
+      const i = +b.dataset.i, certo = p.todasCertas || i === p.certa - 1;
+      if (certo) {
+        b.classList.add('ok');
+        el.querySelectorAll('.op').forEach(x => x.disabled = true);
+        resp.className = 'resp ok'; resp.textContent = p.acertou;
+        if (!s.respondida) { perguntas++; if (!errouAntes) acertos++; s.respondida = true; }
+        spans[atual].style.width = '100%';
+        miniExplosao(b);
+        setTimeout(() => { if (stories[atual] === s) ir(atual + 1); }, 2200);
+      } else {
+        errouAntes = true;
+        b.classList.remove('no'); void b.offsetWidth; b.classList.add('no');
+        resp.className = 'resp'; resp.textContent = p.errou;
+        if (navigator.vibrate) navigator.vibrate(80);
+      }
+    });
+  });
+}
+
+function miniExplosao(b){
+  const r = b.getBoundingClientRect(), a = app.getBoundingClientRect();
+  const box = document.createElement('div');
+  box.className = 'estoura'; box.style.left = (r.left - a.left + r.width/2) + 'px'; box.style.top = (r.top - a.top + r.height/2) + 'px';
+  box.innerHTML = Array.from({length:12}, (_,i) => { const g = Math.random()*Math.PI*2, d = 50 + Math.random()*80;
+    return `<i style="--s:${10+Math.random()*10}px;--x:${Math.cos(g)*d}px;--y:${Math.sin(g)*d}px;--r:0deg;--w:0s;--c:${i%2?'#ffd27a':'#ff7aa2'}">${coracao()}</i>`; }).join('');
+  palco.lastElementChild.appendChild(box);
+}
+
+/* toques: direita avança, esquerda volta, segurar pausa */
+let segurando = 0, segurou = false;
+function pausar(v){
+  if (!stories[atual] || !stories[atual].dur) return;
+  if (v && !pausado) { pausado = true; app.classList.add('pausado'); }
+  else if (!v && pausado) { pausado = false; app.classList.remove('pausado'); inicio = performance.now() - decorrido; }
+  $('#pausa').classList.toggle('on', pausado && segurou === 'mostrar');
+}
+app.addEventListener('pointerdown', e => {
+  if (atual < 0) return;
+  segurou = false;
+  segurando = setTimeout(() => { segurou = true; pausar(true); app.classList.add('esconde'); }, 220);
+});
+app.addEventListener('pointerup', e => {
+  if (atual < 0) return;
+  clearTimeout(segurando);
+  if (segurou) { pausar(false); if (stories[atual].tipo !== 'final') app.classList.remove('esconde'); return; }
+  if (e.target.closest('button')) return;
+  const r = app.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width;
+  if (stories[atual].tipo === 'final') return;
+  if (x < .3) ir(atual - 1);
+  else if (stories[atual].tipo !== 'pergunta' || stories[atual].respondida) ir(atual + 1);
+});
+app.addEventListener('pointercancel', () => { clearTimeout(segurando); if (segurou) pausar(false); });
+app.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('keydown', e => {
+  if (atual < 0) return;
+  if (e.key === 'ArrowRight') ir(atual + 1);
+  if (e.key === 'ArrowLeft') ir(atual - 1);
+  if (e.key === ' ') { e.preventDefault(); pausar(!pausado); }
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden) { pausar(true); audio.pause(); } else { pausar(false); if (!mudo && musicaOk && atual >= 0) audio.play().catch(()=>{}); } });
+
+/* fogos de artifício na tela final */
+const cv = $('#fogos'), cx = cv.getContext('2d');
+let fogosRaf = 0, part = [];
+function fogos(){
+  const r = app.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+  cv.width = r.width * dpr; cv.height = r.height * dpr; cx.setTransform(dpr,0,0,dpr,0,0);
+  const W = r.width, Hh = r.height, cs = ['#ffd27a','#ff7aa2','#fff','#ffb3c7','#c48bff'];
+  let ultimo = 0;
+  const loop = t => {
+    if (t - ultimo > 650) { ultimo = t;
+      const x = W*(.2+Math.random()*.6), y = Hh*(.12+Math.random()*.3), cor = cs[Math.floor(Math.random()*cs.length)];
+      for (let i = 0; i < 46; i++) { const a = i/46*Math.PI*2, v = 1.6 + Math.random()*2.2; part.push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, v:1, cor}); }
+    }
+    cx.clearRect(0,0,W,Hh);
+    part = part.filter(p => p.v > 0);
+    for (const p of part) { p.x += p.vx; p.y += p.vy; p.vy += .03; p.vx *= .985; p.v -= .012;
+      cx.globalAlpha = Math.max(0,p.v); cx.fillStyle = p.cor; cx.beginPath(); cx.arc(p.x, p.y, 2.2, 0, 7); cx.fill(); }
+    cx.globalAlpha = 1;
+    fogosRaf = requestAnimationFrame(loop);
+  };
+  cancelAnimationFrame(fogosRaf); fogosRaf = requestAnimationFrame(loop);
+}
+function pararFogos(){ cancelAnimationFrame(fogosRaf); part = []; cx.clearRect(0,0,cv.width,cv.height); }
+
+/* tela de abertura */
+const A = H.abertura;
+palco.innerHTML = `<div class="cena tela">
+  <div class="coracao">${coracao()}</div>
+  <h1>${esc(A.titulo)}</h1>
+  <p class="txt">${esc(A.texto)}</p>
+  <button class="btn" id="comecar">${esc(A.botao)}</button>
+  <p class="dica">Toque na direita para avançar, na esquerda para voltar e segure para pausar.</p></div>`;
+$('#comecar').addEventListener('click', e => { e.stopPropagation(); tocarMusica(); ir(0); });
+
+/* guarda o site no celular para abrir mesmo sem internet (só funciona no GitHub Pages) */
+try { if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(()=>{}); } catch(e) {}
+}
+</script>
+</body>
+</html>
