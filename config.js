@@ -59,6 +59,13 @@ window.HISTORIA = {
       titulo: "O primeiro beijo",
       subtitulo: "Na sua casa",
       destaque: true,         // efeito especial de coraçõezinhos
+      pergunta: {
+        texto: "Qual foi a data do nosso primeiro beijo?",
+        opcoes: ["14/02", "17/04", "12/06"],
+        certa: 2,
+        acertou: "17/04! Justamente o dia desta próxima foto.",
+        errou: "Errou! Essa data não tem nada de especial… só a certa."
+      },
       fotos: [
         { foto: "fotos/04-primeiro-beijo.jpg", texto: "O dia em que eu fui na sua casa e te dei o primeiro beijo. Essa foto mora no meu celular até hoje." }
       ]
@@ -69,11 +76,11 @@ window.HISTORIA = {
       titulo: "Nós dois",
       subtitulo: "2021",
       pergunta: {
-        texto: "Em que ano a gente começou a namorar?",
-        opcoes: ["2019", "2021", "2023"],
+        texto: "Qual foi o livro que eu peguei emprestado de você e nunca li?",
+        opcoes: ["Dom Casmurro", "Um homem de giz", "O Pequeno Príncipe"],
         certa: 2,
-        acertou: "2021, o melhor ano da minha vida. Até agora.",
-        errou: "Eita! Vou fingir que não vi isso. Tenta de novo, mozinho."
+        acertou: "Um homem de giz! Prometo que em 2027 eu leio. Talvez.",
+        errou: "Esse eu nem conheço. O que eu peguei e nunca li foi outro…"
       },
       fotos: [
         { foto: "fotos/05-namoro.jpg", texto: "Em 2021 começou o nosso namoro, e a minha vida ficou mais bonita." },
@@ -133,7 +140,7 @@ window.HISTORIA = {
   final: {
     titulo: "Feliz 2027, minha vida",
     recado: [
-      "Obrigado pelas cartinhas, pelas fotos e por cada dia ao seu lado.",
+      "Obrigado por tudo isso. Por viver comigo e me fazer companhia todos esses anos, por me fazer feliz e pela nossa filha.",
       "Esse ano que chega vai ser o mais especial de todos: o primeiro ano da nossa família de três.",
       "Eu te amo, Robertinha. Ontem, hoje e em todos os capítulos que ainda vamos escrever."
     ],
