@@ -45,16 +45,15 @@ body{display:flex;align-items:center;justify-content:center}
 @keyframes palavra{to{opacity:1;transform:none}}
 
 /* capítulo no estilo retrospectiva: blocos de cor e número gigante */
-.cap{display:flex;flex-direction:column;justify-content:flex-end;padding:0 26px calc(90px + env(safe-area-inset-bottom,0px))}
-.cap .gigante{position:absolute;right:-6%;top:8%;font:900 clamp(180px,62vw,300px)/.8 Nunito,sans-serif;color:var(--c1);opacity:.9;letter-spacing:-.04em}
-.ativa .gigante{animation:gira 1s cubic-bezier(.2,.8,.2,1) both}
-@keyframes gira{from{opacity:0;transform:translateX(30%) rotate(10deg)}to{opacity:.9;transform:none}}
-.cap .bola{position:absolute;width:62vw;max-width:300px;aspect-ratio:1;border-radius:50%;background:var(--c2);left:-18%;top:30%;opacity:.85}
-.ativa .bola{animation:cresce 1.1s .15s cubic-bezier(.2,.8,.2,1) both}
-@keyframes cresce{from{transform:scale(0)}to{transform:none}}
-.cap .num{position:relative;font-size:14px;font-weight:900;color:var(--ouro);--d:.3s}
-.cap h2{position:relative;font-family:"Dancing Script",cursive;font-size:clamp(54px,15vw,76px);line-height:1;font-weight:700;color:#fff;--d:.45s}
-.cap .sub{position:relative;font-size:20px;font-weight:800;color:#fff;opacity:.9;--d:.65s}
+.cap{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 28px calc(70px + env(safe-area-inset-bottom,0px));gap:6px}
+.cap .fcap{position:absolute;inset:-8%;background-size:cover;background-position:center;filter:blur(14px) brightness(.5) saturate(1.1)}
+.cap .vcap{position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 50%,#0000,#0007)}
+.cap .num{position:relative;font-size:14px;font-weight:900;color:var(--ouro);--d:.2s}
+.cap h2{position:relative;font-family:"Dancing Script",cursive;font-size:clamp(52px,15vw,74px);line-height:1;font-weight:700;color:#fff;text-shadow:0 4px 24px #0009;--d:.4s}
+.cap .linha{position:relative;width:0;height:2px;margin:6px auto 4px;background:linear-gradient(90deg,#0000,var(--ouro),#0000)}
+.ativa .linha{animation:linha 1s .7s ease both}
+@keyframes linha{to{width:150px}}
+.cap .sub{position:relative;font-size:19px;font-weight:800;color:#fff;opacity:.92;text-shadow:0 2px 12px #0009;--d:.85s}
 
 /* foto em tela cheia com zoom lento */
 .foto{position:absolute;inset:-6%;background-size:cover;background-position:center}
@@ -199,10 +198,11 @@ function html(t, i){
       <div class="coracao a">${cor('h')}</div><h1 class="a">${esc(A.titulo)}</h1>
       <p class="txt a">${esc(A.texto)}</p><button class="btn a" id="comecar">${esc(A.botao)}</button>${seta}</section>`; }
 
-  if (t.tipo === 'capitulo') { const ano = (t.c.subtitulo.match(/\d{4}/) || [String(t.ci+1).padStart(2,'0')])[0];
-    return `<section class="cena cap" style="--bg:${f[2]};--c1:${f[0]};--c2:${f[1]}">
-      <div class="bola"></div><div class="gigante">${esc(ano)}</div>
-      <div class="num a">Capítulo ${t.ci+1}</div><h2 class="a">${esc(t.c.titulo)}</h2><div class="sub a">${esc(t.c.subtitulo)}</div>${i===1?seta:''}</section>`; }
+  if (t.tipo === 'capitulo') {
+    const primeira = (t.c.fotos || []).map(x => x.foto || (x.galeria || []).find(g => !/\.(mp4|webm|mov)$/i.test(g))).find(Boolean);
+    return `<section class="cena cap" style="--bg:${f[2]}">
+      ${primeira ? `<div class="fcap" style="background-image:${fotoUrl(primeira)}"></div><div class="vcap"></div>` : ''}
+      <div class="num a">Capítulo ${t.ci+1}</div><h2 class="a">${esc(t.c.titulo)}</h2><div class="linha"></div><div class="sub a">${esc(t.c.subtitulo)}</div>${i===1?seta:''}</section>`; }
 
   if (t.tipo === 'pergunta') { const p = t.c.pergunta;
     return `<section class="cena perg" style="--bg:${f[0]}">
