@@ -64,6 +64,9 @@ body{display:flex;align-items:center;justify-content:center}
 @keyframes kb1{from{transform:scale(1.14) translate(2%,0)}to{transform:scale(1) translate(-1%,1%)}}
 @keyframes kb2{from{transform:scale(1.04) translate(-2%,2%)}to{transform:scale(1.16) translate(2%,-1%)}}
 @keyframes kb3{from{transform:scale(1.16) translate(0,-2%)}to{transform:scale(1.04) translate(0,2%)}}
+/* foto deitada: mostra a foto inteira, com ela mesma desfocada no fundo */
+.fundo{position:absolute;inset:-10%;background-size:cover;background-position:center;filter:blur(24px) brightness(.6)}
+.larga .foto{background-size:contain;background-repeat:no-repeat;inset:0 -4%}
 .vazia{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;text-align:center;padding:40px;background:linear-gradient(160deg,var(--c1),var(--c2))}
 .vazia svg{width:56px;height:56px;fill:none;stroke:#fff;stroke-width:1.5;opacity:.85}
 .vazia p{font-size:14px;opacity:.9}
@@ -222,7 +225,14 @@ secoes.forEach((s, i) => {
   const src = s.dataset.foto; if (!src) return;
   const f = fundos[(telas[i].ci ?? 0) % fundos.length];
   const im = new Image();
-  im.onload = () => { s.querySelector('.foto, .polaroid .img').style.backgroundImage = fotoUrl(src); };
+  im.onload = () => {
+    const alvo = s.querySelector('.foto, .polaroid .img');
+    alvo.style.backgroundImage = fotoUrl(src);
+    if (alvo.classList.contains('foto') && im.naturalWidth > im.naturalHeight) {
+      s.classList.add('larga');
+      alvo.insertAdjacentHTML('beforebegin', `<div class="fundo" style="background-image:${fotoUrl(src)}"></div>`);
+    }
+  };
   im.onerror = () => { const p = s.querySelector('.polaroid .img');
     if (p) { p.classList.add('sem'); p.innerHTML = `<span>Coloque a foto aqui:<br>${esc(src)}</span>`; }
     else s.querySelector('.foto').outerHTML = semFoto(src, f); };

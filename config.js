@@ -30,11 +30,11 @@ window.HISTORIA = {
 
     // ---------------------------------------------------------------
     {
-      titulo: "Antes de nós",
+      titulo: "Desde nenéns",
       subtitulo: "Bem pequenininhos",
       fotos: [
-        { foto: "fotos/01-bebe.jpg",  texto: "Lá atrás, desse tamanhinho, a gente nem imaginava o que a vida estava preparando." },
-        { foto: "fotos/02-bebe.jpg",  texto: "Cada um crescendo no seu canto, sem saber que um dia ia ser nós dois." }
+        { foto: "fotos/01-bebe.jpg",  texto: "Olha a gente aí: ainda nenéns e já juntinhos." },
+        { foto: "fotos/02-bebe.jpg",  texto: "A vida já estava avisando: esses dois aí ainda vão dar o que falar." }
       ]
     },
 
