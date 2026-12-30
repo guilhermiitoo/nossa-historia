@@ -103,7 +103,8 @@ window.HISTORIA = {
       fotos: [
         { foto: "fotos/07-noivado.jpg", texto: "Um dia eu te pedi para ser para sempre." },
         { foto: "fotos/08-noivado.jpg", texto: "E você disse sim. Até hoje eu não sei como eu dei tanta sorte." },
-        { foto: "fotos/noivado-curso.jpg", texto: "Depois veio o curso de noivos, e até certificado a gente ganhou. Prontos para o próximo capítulo." }
+        { foto: "fotos/noivado-curso.jpg", texto: "Depois veio o curso de noivos, e até certificado a gente ganhou. Prontos para o próximo capítulo." },
+        { foto: "fotos/noivado-carro.jpg", texto: "Já morando juntos, veio o nosso carro. Com laço vermelho e tudo, igual presente de filme." }
       ]
     },
 
