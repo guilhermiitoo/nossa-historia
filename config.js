@@ -86,9 +86,9 @@ window.HISTORIA = {
         { foto: "fotos/05-namoro.jpg", texto: "Um mês de namoro, no dia que você foi na casa do meu pai. Aqui a gente nem ligava direito um pro outro kkkkkk" },
         // "galeria" = várias fotos e vídeos passando sozinhos na mesma tela.
         // Para colocar mais, é só adicionar o nome do arquivo na lista.
-        { galeria: ["fotos/namoro-01.jpg", "fotos/namoro-03.jpg", "fotos/namoro-05.jpg", "fotos/namoro-07.jpg", "fotos/namoro-09.jpg", "fotos/namoro-video-1.mp4"],
+        { galeria: ["fotos/namoro-01.jpg", "fotos/namoro-03.jpg", "fotos/namoro-05.jpg", "fotos/namoro-07.jpg", "fotos/namoro-09.jpg"],
           texto: "Bolo e muito beijo na bochecha. A gente foi virando casa um do outro." },
-        { galeria: ["fotos/namoro-02.jpg", "fotos/namoro-04.jpg", "fotos/namoro-video-2.mp4", "fotos/namoro-06.jpg", "fotos/namoro-08.jpg"],
+        { galeria: ["fotos/namoro-02.jpg", "fotos/namoro-04.jpg", "fotos/namoro-06.jpg", "fotos/namoro-08.jpg"],
           texto: "Até treino virou programa de casal. Com você, qualquer lugar fica bom." },
         { galeria: ["fotos/namoro-casinha.jpg", "fotos/casinha-08.jpg", "fotos/casinha-07.jpg", "fotos/casinha-03.jpg", "fotos/casinha-04.jpg",
                     "fotos/casinha-06.jpg", "fotos/casinha-02.jpg", "fotos/casinha-01.jpg", "fotos/casinha-05.jpg"],
