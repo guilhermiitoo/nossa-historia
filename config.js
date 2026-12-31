@@ -19,6 +19,16 @@ window.HISTORIA = {
   // Quanto tempo cada foto fica na tela, em segundos.
   segundosPorFoto: 7,
 
+  // Legenda da música, que aparece no topo da tela enquanto ela toca.
+  // Escute a música, anote o minuto em que cada frase começa e escreva aqui.
+  // Formato: { tempo: "minuto:segundo", texto: "a frase" },
+  // Exemplo (apague estas duas linhas de exemplo e coloque as suas):
+  //   { tempo: "0:15", texto: "primeira frase aqui" },
+  //   { tempo: "0:21", texto: "segunda frase aqui" },
+  // Se a lista ficar vazia, a legenda não aparece.
+  letra: [
+  ],
+
   // Primeira tela, antes de ela tocar em "Começar".
   abertura: {
     titulo: "Robertinha,",

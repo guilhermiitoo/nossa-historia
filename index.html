@@ -31,6 +31,9 @@ body{display:flex;align-items:center;justify-content:center}
 #app.suave #prog{background:#c9a24a33}#app.suave #prog i{background:var(--ouro2)}#app.suave #som{background:#00000010;color:#8a6a1e}
 #app.claro #som{background:#00000010;color:#8a6a1e}
 #app.inicio #topo{opacity:0}
+#letra{position:absolute;z-index:21;left:16px;right:16px;top:calc(74px + env(safe-area-inset-top,0px));text-align:center;pointer-events:none;transition:opacity .4s}
+#letra span{display:inline-block;max-width:100%;padding:6px 14px;border-radius:14px;background:#0007;color:#fff;font:800 16px/1.3 Nunito,sans-serif;animation:sobe .5s ease both}
+#letra:empty,#app.inicio #letra{opacity:0}
 
 /* setinha "desliza para cima" */
 .desliza{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;font-weight:700;opacity:.8;pointer-events:none}
@@ -167,6 +170,7 @@ body{display:flex;align-items:center;justify-content:center}
 
 <div id="app" class="inicio">
   <div id="feed"></div>
+  <div id="letra" aria-live="off"></div>
   <div id="topo"><div id="prog"><i></i></div><button id="som" aria-label="Ligar ou desligar a música" hidden></button></div>
 </div>
 
@@ -288,6 +292,13 @@ function tocar(){
   audio.play().then(() => { tocando = true; let v = 0; const t = setInterval(() => { v = Math.min(.8, v + .05); audio.volume = v; if (v >= .8) clearInterval(t); }, 120); }).catch(() => {});
 }
 btnSom.addEventListener('click', () => { mudo = !mudo; audio.muted = mudo; if (!mudo) tocar(); iconeSom(); });
+/* legenda da música: mostra a frase certa conforme o tempo da música */
+const letra = (H.letra || []).map(l => { const [m, s2] = String(l.tempo).split(':').map(Number); return {t: (m || 0) * 60 + (s2 || 0), texto: l.texto}; }).filter(l => l.texto).sort((a, b) => a.t - b.t);
+const boxLetra = $('#letra'); let linhaAtual = -1;
+if (letra.length) audio.addEventListener('timeupdate', () => {
+  let k = -1; for (let j = 0; j < letra.length; j++) if (audio.currentTime >= letra[j].t) k = j;
+  if (k !== linhaAtual) { linhaAtual = k; boxLetra.innerHTML = k >= 0 && !mudo ? `<span>${esc(letra[k].texto)}</span>` : ''; }
+});
 feed.addEventListener('pointerdown', tocar, {passive:true});
 document.addEventListener('visibilitychange', () => { if (document.hidden) audio.pause(); else if (tocando && !mudo) audio.play().catch(()=>{}); });
 
