@@ -125,7 +125,14 @@ body{display:flex;align-items:center;justify-content:center}
 @keyframes tum{0%,40%,100%{transform:scale(1)}15%{transform:scale(1.35)}30%{transform:scale(1.1)}}
 
 /* abertura */
-.abre{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 30px 90px;gap:16px;background:radial-gradient(120% 80% at 50% 0%,#5a1a3d,var(--vinho) 65%)}
+.abre{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 30px 90px;gap:16px;background:var(--vinho)}
+.abre>*:not(.mosaico):not(.desliza){position:relative;z-index:2}
+.abre .desliza{z-index:2}
+.mosaico{position:absolute;inset:0;overflow:hidden;z-index:0}
+.mosaico .grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;animation:sobeMosaico 70s linear infinite}
+.mosaico img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:6px}
+.mosaico::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 55% at 50% 50%,#2a0d1fe6 0%,#2a0d1fb3 55%,#2a0d1f80 100%)}
+@keyframes sobeMosaico{from{transform:translateY(0)}to{transform:translateY(-50%)}}
 .coracao{width:110px;height:110px;animation:tum 1.4s ease-in-out infinite;filter:drop-shadow(0 10px 30px #ff7aa288)}
 .coracao svg{width:100%;height:100%;fill:url(#gr)}
 .abre h1{font-family:"Dancing Script",cursive;font-size:clamp(58px,17vw,82px);line-height:1;font-weight:700;color:#fff;--d:.2s}
@@ -196,7 +203,10 @@ const anoNovo = (() => { const d = new Date(); return d.getMonth() === 11 ? d.ge
 
 function html(t, i){
   const f = fundos[(t.ci ?? 0) % fundos.length];
-  if (t.tipo === 'abertura') { const A = H.abertura; return `<section class="cena abre">
+  if (t.tipo === 'abertura') { const A = H.abertura;
+    const todas = [...new Set(H.capitulos.flatMap(c => (c.fotos || []).flatMap(x => x.foto ? [x.foto] : (x.galeria || []).filter(g => !/\.(mp4|webm|mov)$/i.test(g)))))];
+    const quad = todas.map(src => `<img src="${esc(src.replace(/([^/]+)$/, 'mini/$1'))}" data-full="${esc(src)}" alt="" onerror="if(this.dataset.full&&this.src.indexOf('/mini/')>0){this.src=this.dataset.full}else{this.remove()}">`).join('');
+    return `<section class="cena abre"><div class="mosaico"><div class="grade">${quad}${quad}</div></div>
       <div class="coracao a">${cor('h')}</div><h1 class="a">${esc(A.titulo)}</h1>
       <p class="txt a">${esc(A.texto)}</p><button class="btn a" id="comecar">${esc(A.botao)}</button>${seta}</section>`; }
 
