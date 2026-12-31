@@ -1,0 +1,3 @@
+Escreva aqui a legenda da música: uma frase por linha, começando pelo tempo (minuto:segundo) e um espaço.
+Apague estas três linhas de instrução quando for escrever, ou deixe, que elas são ignoradas.
+Exemplo (este não aparece): "0:15 primeira frase aqui"

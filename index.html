@@ -293,9 +293,16 @@ function tocar(){
 }
 btnSom.addEventListener('click', () => { mudo = !mudo; audio.muted = mudo; if (!mudo) tocar(); iconeSom(); });
 /* legenda da música: mostra a frase certa conforme o tempo da música */
-const letra = (H.letra || []).map(l => { const [m, s2] = String(l.tempo).split(':').map(Number); return {t: (m || 0) * 60 + (s2 || 0), texto: l.texto}; }).filter(l => l.texto).sort((a, b) => a.t - b.t);
+const paraSeg = tm => { const [m, s2] = String(tm).split(':').map(Number); return (m || 0) * 60 + (s2 || 0); };
+let letra = (H.letra || []).map(l => ({t: paraSeg(l.tempo), texto: l.texto})).filter(l => l.texto).sort((a, b) => a.t - b.t);
 const boxLetra = $('#letra'); let linhaAtual = -1;
-if (letra.length) audio.addEventListener('timeupdate', () => {
+/* também lê o arquivo letra.txt: uma frase por linha, no formato 0:15 frase */
+fetch('letra.txt').then(r => r.ok ? r.text() : '').then(txt => {
+  const doTxt = txt.split(/\r?\n/).map(l => l.match(/^\s*(\d+:\d{1,2})\s+(.+?)\s*$/)).filter(Boolean).map(m => ({t: paraSeg(m[1]), texto: m[2]}));
+  if (doTxt.length) letra = doTxt.sort((a, b) => a.t - b.t);
+}).catch(() => {});
+audio.addEventListener('timeupdate', () => {
+  if (!letra.length) return;
   let k = -1; for (let j = 0; j < letra.length; j++) if (audio.currentTime >= letra[j].t) k = j;
   if (k !== linhaAtual) { linhaAtual = k; boxLetra.innerHTML = k >= 0 && !mudo ? `<span>${esc(letra[k].texto)}</span>` : ''; }
 });
